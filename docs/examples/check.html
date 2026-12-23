@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>潮汐放映室 · 借还核对表</title>
+<style>
+:root{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:#f4f7f8;background:#101719;font-synthesis:none;text-rendering:optimizeLegibility;--mint:#94ead4;--ink:#13211e;--paper:#f8faf8;--line:#d7e0dc}
+*{box-sizing:border-box}
+body{margin:0;min-width:320px;padding:clamp(18px,4vw,48px);background:radial-gradient(ellipse at 85% 0%,#183c36 0,transparent 43%),#101719}
+main{width:min(960px,100%);margin:auto}
+header{max-width:760px;margin:0 0 25px}
+.kicker{font-size:.82rem;font-weight:750;letter-spacing:.11em;color:var(--mint)}
+h1{font-size:clamp(1.65rem,5vw,2.55rem);line-height:1.16;margin:.45rem 0 .7rem;letter-spacing:-.035em}
+p{line-height:1.65;color:#d1ddda;margin:.45rem 0}
+.notice{padding:14px 16px;border:1px solid #518a7d;border-left:4px solid var(--mint);border-radius:10px;background:#142723;color:#ecfaf6}
+.notice strong{color:var(--mint)}
+.toolbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:18px 0}
+button{min-height:44px;border:0;border-radius:9px;padding:10px 15px;font:inherit;font-weight:750;color:var(--ink);background:var(--mint);cursor:pointer}
+button:hover{background:#b5f7e5}button:focus-visible,input:focus-visible{outline:3px solid #f6ce75;outline-offset:3px}
+.hint{font-size:.9rem;color:#b9c9c5}
+.table-wrap{overflow-x:auto;border-radius:13px;box-shadow:0 12px 34px #0003}
+table{width:100%;border-collapse:collapse;background:var(--paper);color:var(--ink);text-align:left}
+caption{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+th,td{padding:13px 14px;border-bottom:1px solid var(--line);vertical-align:middle}
+thead th{font-size:.86rem;letter-spacing:.02em;background:#e6f3ee;color:#314c44}
+tbody th{font-weight:760;white-space:nowrap}
+input{width:100%;min-width:62px;max-width:112px;min-height:42px;padding:8px 10px;border:1px solid #aabbb4;border-radius:7px;background:#fff;color:#14231e;font:inherit;font-variant-numeric:tabular-nums}
+input[aria-invalid="true"]{border:2px solid #ae2733;background:#fff5f5}
+td.result{font-weight:800;font-variant-numeric:tabular-nums}
+.row-error{display:block;max-width:230px;margin-top:5px;color:#971e2a;font-size:.82rem;line-height:1.4}
+tfoot th,tfoot td{background:#e6f3ee;font-weight:800}
+.summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:17px}
+.metric{padding:14px 16px;border:1px solid #356254;border-radius:10px;background:#142723}
+.metric span{display:block;color:#bed2cb;font-size:.88rem}
+.metric strong{display:block;margin-top:3px;color:var(--mint);font-size:1.65rem;font-variant-numeric:tabular-nums}
+.pending{margin-top:14px;padding:16px 18px;border:1px solid #356254;border-radius:10px;background:#142723}
+.pending h2{margin:0 0 7px;font-size:1rem;color:var(--mint)}
+.pending ul{margin:0;padding-left:1.25rem;line-height:1.75}
+.pending li{color:#f4f7f8}
+.pending .none{color:#c6d5d0}
+[hidden]{display:none!important}
+footer{margin:19px 0 0;color:#b9c9c5;font-size:.86rem}
+@media(max-width:520px){
+ body{padding:19px 14px}
+ th,td{padding:10px 9px}
+ thead th{font-size:.76rem}
+ table{font-size:.91rem}
+ input{min-width:48px;padding:7px}
+ .summary{gap:7px}
+ .metric{padding:11px 9px}
+ .metric span{font-size:.77rem}
+ .metric strong{font-size:1.4rem}
+ .toolbar{align-items:flex-start}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="kicker">离线练习 · 不保存、不上传</div>
+<h1>潮汐放映室 · 借还核对表</h1>
+<p>改动借出或归还数量，逐行复核差额。数据只在当前页面计算。</p>
+<p class="notice"><strong>检查示例：</strong>将 L03「耳机」归还数从 6 改成 7，仍待归还总数会变为 3。恢复按钮可还原原例。</p>
+</header>
+<div class="toolbar">
+<button id="restore" type="button">恢复原例</button>
+<span class="hint">数量须为 0–9999 的整数，且归还数不能超过借出数。</span>
+</div>
+<div class="table-wrap">
+<table>
+<caption>潮汐放映室器材借出和归还数量核对</caption>
+<thead><tr><th scope="col">编号</th><th scope="col">器材</th><th scope="col">借出</th><th scope="col">归还</th><th scope="col">待归还</th></tr></thead>
+<tbody>
+<tr data-row="L01"><th scope="row">L01</th><td>折叠椅</td><td><label class="sr-only" for="out-L01">L01 折叠椅借出数量</label><input id="out-L01" data-kind="out" type="text" inputmode="numeric" autocomplete="off" value="12"></td><td><label class="sr-only" for="back-L01">L01 折叠椅归还数量</label><input id="back-L01" data-kind="back" type="text" inputmode="numeric" autocomplete="off" value="10"></td><td class="result" data-due>L01 <span>2</span><span class="row-error" data-error hidden></span></td></tr>
+<tr data-row="L02"><th scope="row">L02</th><td>银幕</td><td><label class="sr-only" for="out-L02">L02 银幕借出数量</label><input id="out-L02" data-kind="out" type="text" inputmode="numeric" autocomplete="off" value="1"></td><td><label class="sr-only" for="back-L02">L02 银幕归还数量</label><input id="back-L02" data-kind="back" type="text" inputmode="numeric" autocomplete="off" value="1"></td><td class="result" data-due>L02 <span>0</span><span class="row-error" data-error hidden></span></td></tr>
+<tr data-row="L03"><th scope="row">L03</th><td>耳机</td><td><label class="sr-only" for="out-L03">L03 耳机借出数量</label><input id="out-L03" data-kind="out" type="text" inputmode="numeric" autocomplete="off" value="8"></td><td><label class="sr-only" for="back-L03">L03 耳机归还数量</label><input id="back-L03" data-kind="back" type="text" inputmode="numeric" autocomplete="off" value="6"></td><td class="result" data-due>L03 <span>2</span><span class="row-error" data-error hidden></span></td></tr>
+<tr data-row="L04"><th scope="row">L04</th><td>延长线</td><td><label class="sr-only" for="out-L04">L04 延长线借出数量</label><input id="out-L04" data-kind="out" type="text" inputmode="numeric" autocomplete="off" value="3"></td><td><label class="sr-only" for="back-L04">L04 延长线归还数量</label><input id="back-L04" data-kind="back" type="text" inputmode="numeric" autocomplete="off" value="3"></td><td class="result" data-due>L04 <span>0</span><span class="row-error" data-error hidden></span></td></tr>
+</tbody>
+<tfoot><tr><th scope="row" colspan="2">合计</th><td id="total-out">24</td><td id="total-back">20</td><td id="total-due">4</td></tr></tfoot>
+</table>
+</div>
+<section class="summary" aria-label="核对汇总" aria-live="polite" aria-atomic="true">
+<div class="metric"><span>总借出</span><strong id="summary-out">24</strong></div>
+<div class="metric"><span>总归还</span><strong id="summary-back">20</strong></div>
+<div class="metric"><span>仍待归还</span><strong id="summary-due">4</strong></div>
+</section>
+<section class="pending" aria-live="polite" aria-atomic="true">
+<h2>待归还品项</h2><ul id="pending-list"><li>L01 · 折叠椅：2</li><li>L03 · 耳机：2</li></ul>
+<p id="status" class="hint" role="status">原例已核对。负责人和归还日期尚未确定。</p>
+</section>
+<footer>只根据示例数字计算；负责人和归还日期保持未定。此页不连接网络，不读写外部文件。</footer>
+</main>
+<style>.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}</style>
+<script>
+'use strict';
+(()=>{
+const initial=[['L01','out-L01','back-L01','12','10'],['L02','out-L02','back-L02','1','1'],['L03','out-L03','back-L03','8','6'],['L04','out-L04','back-L04','3','3']];
+const rows=[...document.querySelectorAll('tbody tr')];
+const status=document.querySelector('#status');
+const valid=value=>/^(0|[1-9]\d{0,3})$/.test(value);
+function calculate(){
+ let totalOut=0,totalBack=0,totalDue=0,invalid=[];
+ const pending=[];
+ for(const row of rows){
+  const id=row.dataset.row;
+  const out=row.querySelector('[data-kind="out"]');
+  const back=row.querySelector('[data-kind="back"]');
+  const outText=out.value.trim(),backText=back.value.trim();
+  let errors=[];
+  if(!valid(outText))errors.push('借出数量请输入 0–9999 的整数');
+  if(!valid(backText))errors.push('归还数量请输入 0–9999 的整数');
+  if(!errors.length&&Number(backText)>Number(outText))errors.push('归还数量不得超过借出数量');
+  const error=row.querySelector('[data-error]');
+  if(errors.length){
+   invalid.push(id+'：'+errors.join('；'));
+   error.textContent=id+'：'+errors.join('；');
+   error.hidden=false;
+   out.setAttribute('aria-invalid',String(!valid(outText)||valid(outText)&&valid(backText)&&Number(backText)>Number(outText)));
+   back.setAttribute('aria-invalid',String(!valid(backText)||valid(outText)&&valid(backText)&&Number(backText)>Number(outText)));
+   row.querySelector('[data-due] span').textContent='—';
+   continue;
+  }
+  error.hidden=true;error.textContent='';
+  out.removeAttribute('aria-invalid');back.removeAttribute('aria-invalid');
+  const due=Number(outText)-Number(backText);
+  totalOut+=Number(outText);totalBack+=Number(backText);totalDue+=due;
+  row.querySelector('[data-due] span').textContent=due;
+  if(due)pending.push(id+' · '+row.cells[1].textContent+'：'+due);
+ }
+ for(const [selector,value] of [['#total-out',totalOut],['#summary-out',totalOut],['#total-back',totalBack],['#summary-back',totalBack],['#total-due',totalDue],['#summary-due',totalDue]])document.querySelector(selector).textContent=invalid.length?'—':String(value);
+ const list=document.querySelector('#pending-list');
+ list.replaceChildren();
+ if(invalid.length){
+  for(const item of invalid){const li=document.createElement('li');li.textContent=item;list.append(li)}
+  status.textContent='有输入无效，汇总暂停。请修正标出的行号。';
+ }else if(pending.length){
+  for(const item of pending){const li=document.createElement('li');li.textContent=item;list.append(li)}
+  status.textContent='结果已更新。负责人和归还日期尚未确定。';
+ }else{
+  const li=document.createElement('li');li.className='none';li.textContent='当前没有待归还品项。';list.append(li);
+  status.textContent='结果已更新。负责人和归还日期尚未确定。';
+ }
+}
+document.querySelectorAll('input[data-kind]').forEach(input=>input.addEventListener('input',calculate));
+document.querySelector('#restore').addEventListener('click',()=>{
+ for(const [id,outId,backId,out,back] of initial){document.getElementById(outId).value=out;document.getElementById(backId).value=back}
+ calculate();
+ status.textContent='已恢复原例：借出 24，归还 20，待归还 4。负责人和归还日期尚未确定。';
+ document.getElementById('out-L01').focus();
+});
+calculate();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,166 @@
+[
+  {
+    "url": "https://orca.dev/docs/install",
+    "label": "安装与下载",
+    "chapters": [
+      "01"
+    ]
+  },
+  {
+    "url": "https://github.com/stablyai/orca/releases",
+    "label": "Orca 官方发布记录",
+    "chapters": [
+      "01"
+    ]
+  },
+  {
+    "url": "https://orca.dev/docs/agents/codex",
+    "label": "在 Orca 中使用 Codex",
+    "chapters": [
+      "02"
+    ]
+  },
+  {
+    "url": "https://orca.dev/docs/agents/native-chat",
+    "label": "Chat 和 CLI 的选择",
+    "chapters": [
+      "02",
+      "08",
+      "09"
+    ]
+  },
+  {
+    "url": "https://github.com/stablyai/orca",
+    "label": "Orca 官方工作区与项目说明",
+    "chapters": [
+      "03",
+      "04"
+    ]
+  },
+  {
+    "url": "https://orca.dev/docs/editing/file-explorer",
+    "label": "Orca 文件浏览器文档",
+    "chapters": [
+      "03",
+      "04",
+      "08"
+    ]
+  },
+  {
+    "url": "https://orca.dev/docs/bots",
+    "label": "Orca Bot 官方概览",
+    "chapters": [
+      "05",
+      "09",
+      "10"
+    ]
+  },
+  {
+    "url": "https://orca.dev/docs/bots/security",
+    "label": "Orca Bot 安全说明",
+    "chapters": [
+      "05",
+      "12"
+    ]
+  },
+  {
+    "url": "https://orca.dev/docs/agents/usage-tracking",
+    "label": "用量与额度追踪",
+    "chapters": [
+      "06"
+    ]
+  },
+  {
+    "url": "https://orca.dev/docs/model/agents-sessions",
+    "label": "Agent 与会话",
+    "chapters": [
+      "06",
+      "07",
+      "12"
+    ]
+  },
+  {
+    "url": "https://orca.dev/docs/model/tabs-panes-splits",
+    "label": "标签与分屏",
+    "chapters": [
+      "07"
+    ]
+  },
+  {
+    "url": "https://orca.dev/docs/cli/orchestration",
+    "label": "Orca 协作与消息",
+    "chapters": [
+      "10",
+      "11"
+    ]
+  },
+  {
+    "url": "https://orca.dev/docs/cli/reference",
+    "label": "CLI 命令参考",
+    "chapters": [
+      "11",
+      "16",
+      "19"
+    ]
+  },
+  {
+    "url": "https://orca.dev/docs/editing/viewers",
+    "label": "Markdown 与文档预览",
+    "chapters": [
+      "13",
+      "15"
+    ]
+  },
+  {
+    "url": "https://orca.dev/docs/model/session-restore",
+    "label": "会话恢复",
+    "chapters": [
+      "13",
+      "20"
+    ]
+  },
+  {
+    "url": "https://orca.dev/docs/model/worktrees",
+    "label": "建立工作树",
+    "chapters": [
+      "14",
+      "20"
+    ]
+  },
+  {
+    "url": "https://orca.dev/docs/first-session",
+    "label": "第一次并行操作",
+    "chapters": [
+      "14"
+    ]
+  },
+  {
+    "url": "https://orca.dev/docs/review/diff-viewer",
+    "label": "Diff viewer",
+    "chapters": [
+      "15"
+    ]
+  },
+  {
+    "url": "https://orca.dev/docs/cli/automations",
+    "label": "计划、时区与运行记录",
+    "chapters": [
+      "16"
+    ]
+  },
+  {
+    "url": "https://orca.dev/docs/mobile",
+    "label": "Mobile companion",
+    "chapters": [
+      "17",
+      "18"
+    ]
+  },
+  {
+    "url": "https://orca.dev/docs/cli/overview",
+    "label": "CLI overview",
+    "chapters": [
+      "19"
+    ]
+  }
+]

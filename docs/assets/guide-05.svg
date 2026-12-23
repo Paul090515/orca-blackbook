@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 676 170" aria-label="为固定角色划清边界。新建，Bots → ＋。职责，只做器材核算。运行位置，电脑与 Agent" font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif"><rect width="676" height="170" fill="#eef5f3" rx="12"/><text x="17" y="31" font-weight="600" font-size="16" fill="#28665f">图 05</text><text x="83" y="32" font-size="19" font-weight="bold" fill="#16242c">为固定角色划清边界</text><g transform="translate(17 49)"><rect width="198" height="104" rx="10" fill="#fff" stroke="#cedfdc"/>
+  <circle cx="24" cy="28" r="12" fill="#d3efe8"/><text x="24" y="33" text-anchor="middle" font-size="14" font-weight="bold" fill="#14484a">1</text>
+  <text x="45" y="34" font-size="16" fill="#27685d">新建</text>
+  <text x="14" y="78" font-size="18" font-weight="600" fill="#16242c">Bots → ＋</text></g><g transform="translate(239 49)"><rect width="198" height="104" rx="10" fill="#fff" stroke="#cedfdc"/>
+  <circle cx="24" cy="28" r="12" fill="#d3efe8"/><text x="24" y="33" text-anchor="middle" font-size="14" font-weight="bold" fill="#14484a">2</text>
+  <text x="45" y="34" font-size="16" fill="#27685d">职责</text>
+  <text x="14" y="78" font-size="18" font-weight="600" fill="#16242c">只做器材核算</text></g><g transform="translate(461 49)"><rect width="198" height="104" rx="10" fill="#14252c" stroke="#14252c"/>
+  <circle cx="24" cy="28" r="12" fill="#f4c582"/><text x="24" y="33" text-anchor="middle" font-size="14" font-weight="bold" fill="#14484a">3</text>
+  <text x="45" y="34" font-size="16" fill="#99e3d2">运行位置</text>
+  <text x="14" y="78" font-size="18" font-weight="600" fill="#f6f8f3">电脑与 Agent</text></g><path fill="none" d="M221 100h12m-5-5 5 5-5 5M443 100h12m-5-5 5 5-5 5" stroke="#47837b" stroke-width="2.5"/></svg>
