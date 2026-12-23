@@ -44,10 +44,18 @@ tfoot th,tfoot td{background:#e6f3ee;font-weight:800}
 footer{margin:19px 0 0;color:#b9c9c5;font-size:.86rem}
 @media(max-width:520px){
  body{padding:19px 14px}
- th,td{padding:10px 9px}
+ th,td{padding:10px 5px}
+ table{table-layout:fixed}
+ thead th:nth-child(1){width:15%}
+ thead th:nth-child(2){width:20%}
+ thead th:nth-child(5){width:18%}
+ td.result,thead th:last-child,tfoot td:last-child{text-align:center}
+ .row-error{font-size:0;line-height:1.3}
+ .row-error::after{content:"请核对";color:#971e2a;font-size:.72rem}
+ input{font-size:16px}
  thead th{font-size:.76rem}
  table{font-size:.91rem}
- input{min-width:48px;padding:7px}
+ input{min-width:0;padding:5px 4px}
  .summary{gap:7px}
  .metric{padding:11px 9px}
  .metric span{font-size:.77rem}
@@ -63,7 +71,7 @@ footer{margin:19px 0 0;color:#b9c9c5;font-size:.86rem}
 <div class="kicker">离线练习 · 不保存、不上传</div>
 <h1>潮汐放映室 · 借还核对表</h1>
 <p>改动借出或归还数量，逐行复核差额。数据只在当前页面计算。</p>
-<p class="notice"><strong>检查示例：</strong>将 L03「耳机」归还数从 6 改成 7，仍待归还总数会变为 3。恢复按钮可还原原例。</p>
+<p class="notice"><strong>检查示例</strong>　将 L03「耳机」归还数从 6 改成 7，仍待归还总数会变为 3。恢复按钮可还原原例。</p>
 </header>
 <div class="toolbar">
 <button id="restore" type="button">恢复原例</button>
@@ -74,10 +82,10 @@ footer{margin:19px 0 0;color:#b9c9c5;font-size:.86rem}
 <caption>潮汐放映室器材借出和归还数量核对</caption>
 <thead><tr><th scope="col">编号</th><th scope="col">器材</th><th scope="col">借出</th><th scope="col">归还</th><th scope="col">待归还</th></tr></thead>
 <tbody>
-<tr data-row="L01"><th scope="row">L01</th><td>折叠椅</td><td><label class="sr-only" for="out-L01">L01 折叠椅借出数量</label><input id="out-L01" data-kind="out" type="text" inputmode="numeric" autocomplete="off" value="12"></td><td><label class="sr-only" for="back-L01">L01 折叠椅归还数量</label><input id="back-L01" data-kind="back" type="text" inputmode="numeric" autocomplete="off" value="10"></td><td class="result" data-due>L01 <span>2</span><span class="row-error" data-error hidden></span></td></tr>
-<tr data-row="L02"><th scope="row">L02</th><td>银幕</td><td><label class="sr-only" for="out-L02">L02 银幕借出数量</label><input id="out-L02" data-kind="out" type="text" inputmode="numeric" autocomplete="off" value="1"></td><td><label class="sr-only" for="back-L02">L02 银幕归还数量</label><input id="back-L02" data-kind="back" type="text" inputmode="numeric" autocomplete="off" value="1"></td><td class="result" data-due>L02 <span>0</span><span class="row-error" data-error hidden></span></td></tr>
-<tr data-row="L03"><th scope="row">L03</th><td>耳机</td><td><label class="sr-only" for="out-L03">L03 耳机借出数量</label><input id="out-L03" data-kind="out" type="text" inputmode="numeric" autocomplete="off" value="8"></td><td><label class="sr-only" for="back-L03">L03 耳机归还数量</label><input id="back-L03" data-kind="back" type="text" inputmode="numeric" autocomplete="off" value="6"></td><td class="result" data-due>L03 <span>2</span><span class="row-error" data-error hidden></span></td></tr>
-<tr data-row="L04"><th scope="row">L04</th><td>延长线</td><td><label class="sr-only" for="out-L04">L04 延长线借出数量</label><input id="out-L04" data-kind="out" type="text" inputmode="numeric" autocomplete="off" value="3"></td><td><label class="sr-only" for="back-L04">L04 延长线归还数量</label><input id="back-L04" data-kind="back" type="text" inputmode="numeric" autocomplete="off" value="3"></td><td class="result" data-due>L04 <span>0</span><span class="row-error" data-error hidden></span></td></tr>
+<tr data-row="L01"><th scope="row">L01</th><td>折叠椅</td><td><label class="sr-only" for="out-L01">L01 折叠椅借出数量</label><input id="out-L01" data-kind="out" type="text" inputmode="numeric" autocomplete="off" value="12"></td><td><label class="sr-only" for="back-L01">L01 折叠椅归还数量</label><input id="back-L01" data-kind="back" type="text" inputmode="numeric" autocomplete="off" value="10"></td><td class="result" data-due><span>2</span><span class="row-error" data-error hidden></span></td></tr>
+<tr data-row="L02"><th scope="row">L02</th><td>银幕</td><td><label class="sr-only" for="out-L02">L02 银幕借出数量</label><input id="out-L02" data-kind="out" type="text" inputmode="numeric" autocomplete="off" value="1"></td><td><label class="sr-only" for="back-L02">L02 银幕归还数量</label><input id="back-L02" data-kind="back" type="text" inputmode="numeric" autocomplete="off" value="1"></td><td class="result" data-due><span>0</span><span class="row-error" data-error hidden></span></td></tr>
+<tr data-row="L03"><th scope="row">L03</th><td>耳机</td><td><label class="sr-only" for="out-L03">L03 耳机借出数量</label><input id="out-L03" data-kind="out" type="text" inputmode="numeric" autocomplete="off" value="8"></td><td><label class="sr-only" for="back-L03">L03 耳机归还数量</label><input id="back-L03" data-kind="back" type="text" inputmode="numeric" autocomplete="off" value="6"></td><td class="result" data-due><span>2</span><span class="row-error" data-error hidden></span></td></tr>
+<tr data-row="L04"><th scope="row">L04</th><td>延长线</td><td><label class="sr-only" for="out-L04">L04 延长线借出数量</label><input id="out-L04" data-kind="out" type="text" inputmode="numeric" autocomplete="off" value="3"></td><td><label class="sr-only" for="back-L04">L04 延长线归还数量</label><input id="back-L04" data-kind="back" type="text" inputmode="numeric" autocomplete="off" value="3"></td><td class="result" data-due><span>0</span><span class="row-error" data-error hidden></span></td></tr>
 </tbody>
 <tfoot><tr><th scope="row" colspan="2">合计</th><td id="total-out">24</td><td id="total-back">20</td><td id="total-due">4</td></tr></tfoot>
 </table>
@@ -91,7 +99,7 @@ footer{margin:19px 0 0;color:#b9c9c5;font-size:.86rem}
 <h2>待归还品项</h2><ul id="pending-list"><li>L01 · 折叠椅：2</li><li>L03 · 耳机：2</li></ul>
 <p id="status" class="hint" role="status">原例已核对。负责人和归还日期尚未确定。</p>
 </section>
-<footer>只根据示例数字计算；负责人和归还日期保持未定。此页不连接网络，不读写外部文件。</footer>
+<footer>只根据示例数字计算、负责人和归还日期保持未定。此页不连接网络，不读写外部文件。</footer>
 </main>
 <style>.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}</style>
 <script>
@@ -115,8 +123,8 @@ function calculate(){
   if(!errors.length&&Number(backText)>Number(outText))errors.push('归还数量不得超过借出数量');
   const error=row.querySelector('[data-error]');
   if(errors.length){
-   invalid.push(id+'：'+errors.join('；'));
-   error.textContent=id+'：'+errors.join('；');
+   invalid.push(id+'：'+errors.join('、'));
+   error.textContent=id+'：'+errors.join('、');
    error.hidden=false;
    out.setAttribute('aria-invalid',String(!valid(outText)||valid(outText)&&valid(backText)&&Number(backText)>Number(outText)));
    back.setAttribute('aria-invalid',String(!valid(backText)||valid(outText)&&valid(backText)&&Number(backText)>Number(outText)));
@@ -148,7 +156,7 @@ document.querySelectorAll('input[data-kind]').forEach(input=>input.addEventListe
 document.querySelector('#restore').addEventListener('click',()=>{
  for(const [id,outId,backId,out,back] of initial){document.getElementById(outId).value=out;document.getElementById(backId).value=back}
  calculate();
- status.textContent='已恢复原例：借出 24，归还 20，待归还 4。负责人和归还日期尚未确定。';
+ status.textContent='已恢复原例，借出 24，归还 20，待归还 4。负责人和归还日期尚未确定。';
  document.getElementById('out-L01').focus();
 });
 calculate();
